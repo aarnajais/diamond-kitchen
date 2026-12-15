@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Diamond Kitchen</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+
+<body>
+
+<header class="account-header">
+    <a href="index.html" class="brand">Diamond Kitchen</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <button id="logout-btn">Logout</button>
+    </nav>
+</header>
+
+<main class="account-container">
+
+    <section class="account-welcome">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>Welcome back!</h1>
+        <p>Manage your profile, orders and favourite meals.</p>
+    </section>
+
+    <section class="account-layout">
+
+        <aside class="account-sidebar">
+            <button class="account-tab active" data-tab="profile">
+                My Profile
+            </button>
+
+            <button class="account-tab" data-tab="addresses">
+                Saved Addresses
+            </button>
+
+            <button class="account-tab" data-tab="orders">
+                My Orders
+            </button>
+
+            <button class="account-tab" data-tab="subscriptions">
+                Tiffin Subscriptions
+            </button>
+        </aside>
+
+        <div class="account-content">
+
+            <section class="account-panel active" id="profile">
+                <h2>My Profile</h2>
+                <p>Your personal account information.</p>
+
+                <div class="profile-details">
+                    <div>
+                        <label>Full Name</label>
+                        <p id="profile-name">Loading...</p>
+                    </div>
+
+                    <div>
+                        <label>Email Address</label>
+                        <p id="profile-email">Loading...</p>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <p id="profile-phone">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            
+<section class="account-panel" id="addresses">
+
+    <div class="address-heading">
+        <div>
+            <h2>Saved Addresses</h2>
+            <p>Manage your delivery locations.</p>
+        </div>
+
+        <button class="primary-btn" id="add-address-btn">
+            + Add Address
+        </button>
+    </div>
+
+    <div id="address-list">
+        Loading addresses...
+    </div>
+
+    <div class="address-form-container" id="address-form-container">
+
+        <h3 id="address-form-title">Add New Address</h3>
+
+        <form id="address-form">
+
+            <input type="hidden" id="address-id">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="address-label">Address Label</label>
+                    <select id="address-label" required>
+                        <option value="">Select label</option>
+                        <option value="Home">Home</option>
+                        <option value="Work">Work</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                
+
+                <div class="form-group full-width">
+                    <label for="house-details">House / Flat / Building</label>
+                    <input type="text" id="house-details"
+                        placeholder="House number, street, building"
+                        maxlength="200" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address-area">Area / Locality</label>
+                    <input type="text" id="address-area"
+                        placeholder="Enter locality" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address-city">City</label>
+                    <input type="text" id="address-city"
+                        placeholder="Enter city" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address-pincode">PIN Code</label>
+                    <input type="text" id="address-pincode"
+                        placeholder="6-digit PIN code"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}" maxlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address-landmark">Landmark</label>
+                    <input type="text" id="address-landmark"
+                        placeholder="Nearby landmark" maxlength="150">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="delivery-instructions">
+                        Delivery Instructions
+                    </label>
+                    <textarea id="delivery-instructions"
+                        placeholder="Any special delivery instructions?"
+                        maxlength="500"></textarea>
+                </div>
+
+            </div>
+
+            <label class="default-address-option">
+                <input type="checkbox" id="default-address">
+                Set as default delivery address
+            </label>
+
+            <div class="address-form-actions">
+                <button type="submit" class="primary-btn" id="save-address-btn">
+                    Save Address
+                </button>
+
+                <button type="button" id="cancel-address-btn">
+                    Cancel
+                </button>
+            </div>
+
+            <p id="address-form-message"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+            
+<section class="account-panel" id="orders">
+
+    <div class="orders-heading">
+        <div>
+            <h2>My Orders</h2>
+            <p>Track your orders and view your previous purchases.</p>
+        </div>
+
+        <a href="menu.html" class="primary-btn">
+            Order Again
+        </a>
+    </div>
+
+    <div class="order-filters">
+        <button class="order-filter active" data-status="all">
+            All Orders
+        </button>
+
+        <button class="order-filter" data-status="active">
+            Active
+        </button>
+
+        <button class="order-filter" data-status="delivered">
+            Delivered
+        </button>
+
+        <button class="order-filter" data-status="cancelled">
+            Cancelled
+        </button>
+    </div>
+
+    <div id="order-list">
+        Loading your orders...
+    </div>
+
+</section>
+
+
+            <section class="account-panel" id="subscriptions">
+                <h2>Tiffin Subscriptions</h2>
+                <p>Manage your daily, weekly and monthly meal plans.</p>
+
+                <div id="subscription-list">
+                    Your active subscriptions will appear here.
+                </div>
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="account-footer">
+    <p>© 2026 Diamond Kitchen. Freshly Home-Made, Delivered with Care.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/account.js"></script>
+
+</body>
+</html>

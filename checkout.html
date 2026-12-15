@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Diamond Kitchen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>Diamond Kitchen</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Our Menu</a>
+        <a href="tiffin.html">Tiffin Plans</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="account.html" class="account-link">Account</a>
+        <a href="cart.html" class="cart-button">
+            Cart <span class="cart-count" id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<main class="checkout-page">
+
+    <section class="checkout-heading">
+        <span class="section-eyebrow">ALMOST THERE</span>
+        <h1>Complete your <span>Order.</span></h1>
+        <p>Tell us where you'd like your food delivered.</p>
+    </section>
+
+    <div class="checkout-layout">
+
+        <form id="checkout-form" class="checkout-form">
+
+            <!-- CUSTOMER DETAILS -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+                    <span>01</span>
+                    <div>
+                        <h2>Customer details</h2>
+                        <p>Who should we contact about your order?</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="customer-name">Full name</label>
+                        <input
+                            type="text"
+                            id="customer-name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="customer-phone">Mobile number</label>
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            placeholder="10-digit mobile number"
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="customer-email">Email address (optional)</label>
+                        <input
+                            type="email"
+                            id="customer-email"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DELIVERY ADDRESS -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+                    <span>02</span>
+                    <div>
+                        <h2>Delivery address</h2>
+                        <p>Select a saved address or enter a new one.</p>
+                    </div>
+                </div>
+
+                <div id="saved-address-section">
+
+                    <h3 class="saved-address-heading">
+                        Your saved addresses
+                    </h3>
+
+                    <div id="saved-address-list">
+                        Loading saved addresses...
+                    </div>
+
+                </div>
+
+                <div id="new-address-form">
+
+                    <h3 class="saved-address-heading">
+                        Delivery details
+                    </h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-field full-width">
+                            <label for="address">House / Flat / Building</label>
+                            <input
+                                type="text"
+                                id="address"
+                                placeholder="House number, building name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="area">Area / Locality</label>
+                            <input
+                                type="text"
+                                id="area"
+                                placeholder="Enter your area or locality"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="landmark">Nearby Landmark (Optional)</label>
+                            <input
+                                type="text"
+                                id="landmark"
+                                placeholder="Enter a nearby landmark"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="city">City / Town</label>
+                            <input
+                                type="text"
+                                id="city"
+                                placeholder="Your city or town"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="pincode">PIN code</label>
+                            <input
+                                type="text"
+                                id="pincode"
+                                placeholder="6-digit PIN code"
+                                pattern="[0-9]{6}"
+                                maxlength="6"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="delivery-instructions">
+                                Delivery instructions (optional)
+                            </label>
+
+                            <textarea
+                                id="delivery-instructions"
+                                rows="3"
+                                placeholder="Any directions that may help our delivery team?"
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p id="pincode-message" class="form-message"></p>
+
+            </section>
+
+            <!-- AUTOMATIC DELIVERY SCHEDULE -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+                    <span>03</span>
+                    <div>
+                        <h2>Your delivery schedule</h2>
+                        <p>
+                            Delivery windows are automatically determined
+                            by the meals in your cart.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="delivery-schedule-list">
+
+                    <p class="summary-loading">
+                        Your delivery schedule will appear here.
+                    </p>
+
+                </div>
+
+                <p class="summary-small-note">
+                    Breakfast: 8:00 AM – 10:00 AM<br>
+                    Lunch: 12:00 PM – 2:00 PM<br>
+                    Dinner: 7:30 PM – 10:00 PM
+                </p>
+
+            </section>
+
+            <!-- PAYMENT -->
+
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+                    <span>04</span>
+                    <div>
+                        <h2>Payment preference</h2>
+                        <p>Choose how you would prefer to pay.</p>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="upi"
+                            required
+                        >
+                        <span>
+                            <strong>UPI</strong>
+                            <small>
+                                Payment details will be shared after confirmation.
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cod"
+                        >
+                        <span>
+                            <strong>Cash on Delivery</strong>
+                            <small>
+                                Subject to availability and confirmation.
+                            </small>
+                        </span>
+                    </label>
+
+                </div>
+
+            </section>
+
+            <p class="checkout-disclaimer">
+                Orders are accepted only when delivery availability
+                and charges have been confirmed.
+            </p>
+
+            <button type="submit" class="place-order-button">
+                Place Order
+            </button>
+
+            <a href="cart.html" class="back-to-cart">
+                ← Back to Cart
+            </a>
+
+        </form>
+
+        <!-- ORDER SUMMARY -->
+
+        <aside class="checkout-summary">
+
+            <span class="section-eyebrow">YOUR ORDER</span>
+            <h2>Order summary</h2>
+
+            <div id="checkout-items">
+                <p class="summary-loading">
+                    Your cart items will appear here.
+                </p>
+            </div>
+
+        
+
+            <div class="checkout-summary-divider"></div>
+
+            <div class="checkout-summary-row">
+                <span>Items</span>
+                <strong id="checkout-count">0</strong>
+            </div>
+
+            <div class="checkout-summary-row">
+                <span>Food total</span>
+                <strong id="checkout-food-total">₹0</strong>
+            </div>
+
+            <div class="checkout-summary-row">
+                <span>Delivery</span>
+                <strong id="checkout-delivery">To be confirmed</strong>
+            </div>
+
+            <div class="checkout-summary-total">
+                <span>Estimated total</span>
+                <strong id="checkout-estimated-total">
+                    To be confirmed
+                </strong>
+            </div>
+
+            <p class="summary-small-note">
+                Delivery charges will be added once confirmed.
+            </p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <h3>✦ Diamond Kitchen</h3>
+        <p>Freshly Home-Made, Delivered with Care.</p>
+    </div>
+
+    <div class="footer-contact">
+        <p>Dera Bassi, Punjab</p>
+        <p>+91 6239880736</p>
+    </div>
+
+    <p class="copyright">
+        © 2026 Diamond Kitchen. All rights reserved.
+    </p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

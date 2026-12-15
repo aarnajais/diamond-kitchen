@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Diamond Kitchen</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <a href="index.html" class="auth-back">← Back to Home</a>
+
+        <section class="auth-card">
+
+            <div class="auth-brand">
+                <span class="brand-symbol">D</span>
+                <h1>Diamond Kitchen</h1>
+                <p>Freshly Home-Made, Delivered with Care</p>
+            </div>
+
+            <div class="auth-heading">
+                <h2 id="auth-title">Welcome Back!</h2>
+                <p id="auth-description">
+                    Sign in to continue to your account.
+                </p>
+            </div>
+
+            <div id="auth-message" class="auth-message"></div>
+
+            <form id="login-form">
+
+                <div class="auth-field">
+                    <label for="login-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="login-password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="login-password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button type="button"
+                            class="toggle-password"
+                            data-target="login-password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign In
+                </button>
+
+            </form>
+
+            <form id="signup-form" hidden>
+
+                <div class="auth-field">
+                    <label for="signup-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="signup-name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="signup-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="signup-email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="signup-phone">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="signup-phone"
+                        placeholder="Enter your mobile number"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="signup-password">Create Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="signup-password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="button"
+                            class="toggle-password"
+                            data-target="signup-password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                <span id="switch-text">Don't have an account?</span>
+                <button type="button" id="switch-auth">
+                    Create Account
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

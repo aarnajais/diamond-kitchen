@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Diamond Kitchen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>Diamond Kitchen</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Our Menu</a>
+        <a href="tiffin.html">Tiffin Plans</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="account.html" class="account-link">Account</a>
+        <a href="cart.html" class="cart-button">
+            Cart <span class="cart-count" id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+
+<main>
+
+    <section class="menu-hero">
+        <span class="section-eyebrow">MADE FRESH, SERVED WITH CARE</span>
+
+        <h1>Our <span>Menu.</span></h1>
+
+        <p>
+            From your morning breakfast to a comforting dinner,
+            discover food made with the warmth of home.
+        </p>
+    </section>
+
+
+    <section class="menu-container">
+
+        <div class="menu-heading">
+            <div>
+                <span class="section-eyebrow">EXPLORE OUR FOOD</span>
+                <h2>Find your favourite.</h2>
+            </div>
+        </div>
+
+
+        <div class="menu-filters">
+
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="breakfast">Breakfast</button>
+                <button class="filter-btn" data-category="lunch">Lunch</button>
+                <button class="filter-btn" data-category="dinner">Dinner</button>
+                <button class="filter-btn" data-category="thali">Thalis</button>
+                <button class="filter-btn" data-category="special">Specials</button>
+            </div>
+
+            <div class="type-filters">
+                <button class="type-btn active" data-type="all">All Food</button>
+                <button class="type-btn" data-type="veg">Veg</button>
+                <button class="type-btn" data-type="nonveg">Non-Veg</button>
+            </div>
+
+        </div>
+
+
+        <div class="menu-grid" id="menu-grid"></div>
+
+        <p class="empty-message" id="empty-message" hidden>
+            No dishes found in this category.
+        </p>
+
+    </section>
+
+
+    <section class="menu-contact">
+        <h2>Need help deciding?</h2>
+        <p>Contact us for today's menu and availability.</p>
+
+        <a href="https://wa.me/916239880736"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="primary-button">
+            Chat on WhatsApp
+        </a>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="footer-brand">
+        <h3>✦ Diamond Kitchen</h3>
+        <p>Freshly Home-Made, Delivered with Care.</p>
+    </div>
+
+    <div class="footer-contact">
+        <p>Dera Bassi, Punjab</p>
+        <p>+91 6239880736</p>
+    </div>
+
+    <p class="copyright">
+        © 2026 Diamond Kitchen. All rights reserved.
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/menu.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart | Diamond Kitchen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>Diamond Kitchen</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Our Menu</a>
+        <a href="tiffin.html">Tiffin Plans</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="account.html" class="account-link">Account</a>
+        <a href="cart.html" class="cart-button active">
+            Cart <span class="cart-count" id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+
+<main class="cart-page">
+
+    <section class="cart-heading">
+        <span class="section-eyebrow">YOUR DIAMOND KITCHEN ORDER</span>
+        <h1>Your <span>Cart.</span></h1>
+        <p>Your favourite meals, all in one place.</p>
+    </section>
+
+
+    <section class="cart-layout">
+
+        <div class="cart-main">
+
+            <div class="cart-section-heading">
+                <h2>Order items</h2>
+                <span id="cart-item-count">0 items</span>
+            </div>
+
+            <div id="cart-items">
+
+                <div class="cart-empty">
+                    <div class="empty-icon">✦</div>
+                    <h3>Your cart is waiting.</h3>
+                    <p>Looks like you haven't added anything yet.</p>
+
+                    <a href="menu.html" class="primary-button">
+                        Explore Our Menu
+                    </a>
+                </div>
+
+            </div>
+
+            <a href="menu.html" class="continue-shopping">
+                ← Continue exploring the menu
+            </a>
+
+        </div>
+
+
+        <aside class="cart-summary">
+
+            <span class="section-eyebrow">ORDER SUMMARY</span>
+
+            <h2>Summary</h2>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <strong id="summary-count">0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Food total</span>
+                <strong id="food-total">To be confirmed</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong>Calculated at checkout</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row total-row">
+                <span>Estimated total</span>
+                <strong id="estimated-total">₹0</strong>
+            </div>
+
+            <p class="price-note" id="price-note">
+                Final pricing and delivery charges will be confirmed
+                by Diamond Kitchen.
+            </p>
+
+            <button class="checkout-button" id="checkout-button" type="button">
+                Proceed to Checkout
+            </button>
+
+            <p class="checkout-note">
+                Checkout will be available once item prices are configured.
+            </p>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="footer-brand">
+        <h3>✦ Diamond Kitchen</h3>
+        <p>Freshly Home-Made, Delivered with Care.</p>
+    </div>
+
+    <div class="footer-contact">
+        <p>Dera Bassi, Punjab</p>
+        <p>+91 6239880736</p>
+    </div>
+
+    <p class="copyright">
+        © 2026 Diamond Kitchen. All rights reserved.
+    </p>
+</footer>
+
+
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tiffin Plans | Diamond Kitchen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tiffin.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            <span>Diamond Kitchen</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Our Menu</a>
+            <a href="tiffin.html" class="active">Tiffin Plans</a>
+            <a href="index.html#about">About Us</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="account.html" class="account-link">Account</a>
+
+            <a href="cart.html" class="cart-button">
+                Cart <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="tiffin-hero">
+
+            <span class="section-eyebrow">
+                YOUR DAILY COMFORT, DELIVERED
+            </span>
+
+            <h1>A little taste of <span>home.</span></h1>
+
+            <p>
+                Freshly prepared homemade meals, made with care
+                and delivered to make your everyday easier.
+            </p>
+
+            <a href="#plans" class="primary-button">
+                Explore Tiffin Plans
+            </a>
+
+        </section>
+
+
+        <!-- MARQUEE -->
+        <section class="tiffin-marquee">
+
+            <div class="tiffin-marquee-track">
+
+                <div class="tiffin-marquee-content">
+                    <span>Fresh Everyday</span>
+                    <span>✦</span>
+                    <span>Homemade with Love</span>
+                    <span>✦</span>
+                    <span>Your Daily Tiffin</span>
+                    <span>✦</span>
+                    <span>Delivered with Care</span>
+                    <span>✦</span>
+                </div>
+
+                <div class="tiffin-marquee-content" aria-hidden="true">
+                    <span>Fresh Everyday</span>
+                    <span>✦</span>
+                    <span>Homemade with Love</span>
+                    <span>✦</span>
+                    <span>Your Daily Tiffin</span>
+                    <span>✦</span>
+                    <span>Delivered with Care</span>
+                    <span>✦</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLAN SELECTION -->
+        <section class="plans-section" id="plans">
+
+            <div class="plans-heading">
+
+                <span class="section-eyebrow">
+                    FLEXIBLE TIFFIN SUBSCRIPTIONS
+                </span>
+
+                <h2>Choose your subscription.</h2>
+
+                <p>
+                    Select a duration that works for your routine.
+                    You can choose your meals in the next step.
+                </p>
+
+            </div>
+
+
+            <div class="plans-grid">
+
+                <!-- DAILY -->
+                <article class="plan-card">
+
+                    <div class="plan-icon">☀</div>
+
+                    <span class="plan-label">TRY US OUT</span>
+
+                    <h3>Daily Tiffin</h3>
+
+                    <p>
+                        Enjoy freshly prepared homemade food
+                        whenever you need it.
+                    </p>
+
+                    <div class="plan-price">
+                        <strong>₹150</strong>
+                        <span>per meal / day</span>
+                    </div>
+
+                    <p class="plan-duration">
+                        1 day subscription
+                    </p>
+
+                    <button
+                        type="button"
+                        class="plan-button"
+                        data-duration="daily"
+                        aria-pressed="false">
+
+                        Select Daily
+
+                    </button>
+
+                </article>
+
+
+                <!-- WEEKLY -->
+                <article class="plan-card featured">
+
+                    <div class="popular-label">
+                        FLEXIBLE CHOICE
+                    </div>
+
+                    <div class="plan-icon">✦</div>
+
+                    <span class="plan-label">FOR YOUR WEEK</span>
+
+                    <h3>Weekly Tiffin</h3>
+
+                    <p>
+                        Make your week easier with regular
+                        homemade meals.
+                    </p>
+
+                    <div class="plan-price">
+                        <strong>₹130</strong>
+                        <span>per meal / day</span>
+                    </div>
+
+                    <p class="plan-duration">
+                        7 days subscription
+                    </p>
+
+                    <button
+                        type="button"
+                        class="plan-button"
+                        data-duration="weekly"
+                        aria-pressed="false">
+
+                        Select Weekly
+
+                    </button>
+
+                </article>
+
+
+                <!-- MONTHLY -->
+                <article class="plan-card">
+
+                    <div class="plan-icon">♡</div>
+
+                    <span class="plan-label">YOUR DAILY ROUTINE</span>
+
+                    <h3>Monthly Tiffin</h3>
+
+                    <p>
+                        Enjoy the convenience of homemade meals
+                        throughout the month.
+                    </p>
+
+                    <div class="plan-price">
+                        <strong>₹110</strong>
+                        <span>per meal / day</span>
+                    </div>
+
+                    <p class="plan-duration">
+                        30 days subscription
+                    </p>
+
+                    <button
+                        type="button"
+                        class="plan-button"
+                        data-duration="monthly"
+                        aria-pressed="false">
+
+                        Select Monthly
+
+                    </button>
+
+                </article>
+
+            </div>
+
+
+            <!-- MEAL CONFIGURATION -->
+            <div class="subscription-builder" id="subscription-builder">
+
+                <div class="builder-heading">
+
+                    <span class="section-eyebrow">
+                        PERSONALISE YOUR TIFFIN
+                    </span>
+
+                    <h2>Build your meal schedule.</h2>
+
+                    <p>
+                        Choose one, two or all three meals.
+                        Your subscription price will update automatically.
+                    </p>
+
+                </div>
+
+
+                <!-- MEAL SELECTION -->
+                <div class="builder-group">
+
+                    <h3>1. Select your meals</h3>
+
+                    <p class="builder-hint">
+                        You can select multiple meals.
+                    </p>
+
+                    <div class="meal-options">
+
+                        <label class="meal-option">
+
+                            <input
+                                type="checkbox"
+                                name="meal"
+                                value="Breakfast">
+
+                            <span class="meal-name">
+                                ☀ Breakfast
+                            </span>
+
+                            <small>
+                                8:00 AM – 10:00 AM
+                            </small>
+
+                        </label>
+
+
+                        <label class="meal-option">
+
+                            <input
+                                type="checkbox"
+                                name="meal"
+                                value="Lunch">
+
+                            <span class="meal-name">
+                                ☼ Lunch
+                            </span>
+
+                            <small>
+                                12:00 PM – 2:00 PM
+                            </small>
+
+                        </label>
+
+
+                        <label class="meal-option">
+
+                            <input
+                                type="checkbox"
+                                name="meal"
+                                value="Dinner">
+
+                            <span class="meal-name">
+                                ☾ Dinner
+                            </span>
+
+                            <small>
+                                7:30 PM – 10:00 PM
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOD PREFERENCE -->
+                <div class="builder-group food-preference">
+
+                    <h3>2. Choose your food preference</h3>
+
+                    <select id="food-type">
+
+                        <option value="Vegetarian">
+                            Vegetarian
+                        </option>
+
+                        <option value="Non-vegetarian">
+                            Non-vegetarian
+                        </option>
+
+                        <option value="Both">
+                            Both
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PRICE SUMMARY -->
+                <div class="subscription-summary">
+
+                    <h3>Your subscription summary</h3>
+
+                    <div class="summary-line">
+                        <span>Selected plan</span>
+                        <strong id="summary-plan">Not selected</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Selected meals</span>
+                        <strong id="summary-meals">None</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Food preference</span>
+                        <strong id="summary-food">Vegetarian</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Rate per meal / day</span>
+                        <strong id="summary-rate">—</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Subscription duration</span>
+                        <strong id="summary-days">—</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total subscription price</span>
+                        <strong id="summary-total">₹0</strong>
+                    </div>
+
+                    <p class="price-note" id="price-note">
+                        Select a plan and your meals to calculate the price.
+                    </p>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+                <div class="meal-action-buttons">
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="add-tiffin-cart">
+
+                        Add Subscription to Cart
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="custom-enquiry">
+
+                        Enquire on WhatsApp
+
+                    </button>
+
+                </div>
+
+                <p class="builder-message" id="builder-message" role="status" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="tiffin-note">
+
+            <h2>Have a question about our tiffins?</h2>
+
+            <p>
+                Talk to us about subscriptions, meal availability
+                and delivery.
+            </p>
+
+            <a
+                href="https://wa.me/916239880736"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-button">
+
+                Chat on WhatsApp
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <h3>✦ Diamond Kitchen</h3>
+
+            <p>
+                Freshly Home-Made, Delivered with Care.
+            </p>
+
+        </div>
+
+        <div class="footer-contact">
+            <p>Dera Bassi, Punjab</p>
+            <p>+91 6239880736</p>
+        </div>
+
+        <p class="copyright">
+            © 2026 Diamond Kitchen. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/tiffin.js"></script>
+
+</body>
+</html>

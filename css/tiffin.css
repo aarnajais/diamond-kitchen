@@ -1,0 +1,539 @@
+
+/* ================================
+   TIFFIN HERO
+================================ */
+
+.tiffin-hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: var(--cream);
+}
+
+.tiffin-hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 58px;
+    margin: 20px 0;
+}
+
+.tiffin-hero h1 span {
+    color: var(--terracotta);
+    font-style: italic;
+}
+
+.tiffin-hero p {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ================================
+   MARQUEE
+================================ */
+
+.tiffin-marquee {
+    width: 100%;
+    overflow: hidden;
+    background: #B96749;
+    padding: 25px 0;
+}
+
+.tiffin-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: tiffinScroll 28s linear infinite;
+}
+
+.tiffin-marquee-content {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 35px;
+    padding-right: 35px;
+    color: #FFFCF7;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    white-space: nowrap;
+}
+
+.tiffin-marquee-content span:nth-child(even) {
+    color: #E5E8D9;
+    font-size: 20px;
+}
+
+@keyframes tiffinScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tiffin-marquee-track {
+        animation: none;
+    }
+}
+
+
+/* ================================
+   PLANS
+================================ */
+
+.plans-section {
+    padding: 65px 9% 90px;
+    background: var(--warm-white);
+}
+
+.plans-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.plans-heading h2,
+.builder-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.plans-heading p,
+.builder-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: stretch;
+}
+
+.plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 35px 27px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--cream);
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #49362B12;
+}
+
+.plan-card.selected {
+    border: 2px solid var(--terracotta);
+    box-shadow: 0 10px 30px #49362B12;
+}
+
+.plan-card.featured {
+    background: #E5E8D9;
+    border-color: var(--sage);
+}
+
+.plan-card.featured.selected {
+    border: 2px solid var(--terracotta);
+}
+
+.plan-icon {
+    font-size: 28px;
+    color: var(--terracotta);
+    margin-bottom: 25px;
+}
+
+.plan-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.plan-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.plan-card > p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 16px 0;
+    margin: 15px 0 8px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--terracotta);
+}
+
+.plan-price strong {
+    font-size: 25px;
+}
+
+.plan-price span {
+    font-size: 11px;
+}
+
+.plan-card .plan-duration {
+    margin-bottom: 22px;
+    font-size: 11px;
+}
+
+.plan-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 14px;
+    background: var(--terracotta);
+    color: white;
+    border: 1px solid var(--terracotta);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.plan-button:hover,
+.plan-button[aria-pressed="true"] {
+    background: var(--terracotta-dark);
+}
+
+.plan-button:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 3px;
+}
+
+.popular-label {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--sage);
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* ================================
+   SUBSCRIPTION BUILDER
+================================ */
+
+.subscription-builder {
+    max-width: 850px;
+    margin: 85px auto 0;
+    padding: 50px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.builder-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.builder-group {
+    margin-bottom: 32px;
+}
+
+.builder-group h3,
+.subscription-summary h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.builder-hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+
+/* MEAL OPTIONS */
+
+.meal-options {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.meal-option {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 18px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.meal-option:has(input:checked) {
+    border-color: var(--terracotta);
+    background: #F8EDE6;
+}
+
+.meal-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--terracotta);
+    cursor: pointer;
+}
+
+.meal-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.meal-option small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* FOOD PREFERENCE */
+
+.food-preference {
+    display: grid;
+    gap: 12px;
+}
+
+.food-preference select {
+    width: 100%;
+    padding: 14px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    color: var(--brown);
+    cursor: pointer;
+}
+
+.food-preference select:focus {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+}
+
+
+/* ================================
+   SUBSCRIPTION SUMMARY
+================================ */
+
+.subscription-summary {
+    padding: 28px;
+    margin-top: 35px;
+    background: #E5E8D9;
+    border-radius: 6px;
+}
+
+.subscription-summary h3 {
+    margin-bottom: 22px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #49362B20;
+    font-size: 12px;
+}
+
+.summary-line span {
+    color: var(--muted);
+}
+
+.summary-line strong {
+    text-align: right;
+    color: var(--brown);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.summary-total strong {
+    color: var(--terracotta);
+    font-size: 26px;
+}
+
+.price-note {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.meal-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.meal-action-buttons button {
+    flex: 1;
+    min-width: 190px;
+    cursor: pointer;
+}
+
+.secondary-button {
+    display: inline-block;
+    padding: 14px 22px;
+    background: transparent;
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.secondary-button:hover {
+    background: var(--terracotta);
+    color: white;
+}
+
+.builder-message {
+    min-height: 20px;
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--terracotta);
+    text-align: center;
+}
+
+
+/* ================================
+   CONTACT
+================================ */
+
+.tiffin-note {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.tiffin-note h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+}
+
+.tiffin-note p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 850px) {
+
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subscription-builder {
+        padding: 35px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .tiffin-hero {
+        padding: 75px 20px;
+    }
+
+    .tiffin-hero h1 {
+        font-size: 42px;
+    }
+
+    .tiffin-marquee-content {
+        font-size: 19px;
+        gap: 22px;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plans-section {
+        padding: 55px 6%;
+    }
+
+    .plans-heading h2,
+    .builder-heading h2 {
+        font-size: 30px;
+    }
+
+    .subscription-builder {
+        padding: 25px 18px;
+        margin-top: 60px;
+    }
+
+    .meal-option {
+        grid-template-columns: 20px 1fr;
+    }
+
+    .meal-option small {
+        grid-column: 2;
+    }
+
+    .summary-line {
+        font-size: 11px;
+    }
+
+    .summary-total {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .meal-action-buttons {
+        flex-direction: column;
+    }
+
+    .meal-action-buttons button {
+        width: 100%;
+    }
+
+    .tiffin-note h2 {
+        font-size: 27px;
+    }
+
+}

@@ -1,0 +1,879 @@
+
+:root {
+    --cream: #F8F4EC;
+    --warm-white: #FFFCF7;
+    --terracotta: #B96749;
+    --terracotta-dark: #985139;
+    --brown: #49362B;
+    --muted: #8A796B;
+    --sage: #A6A88A;
+    --border: #E9E0D4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--warm-white);
+    color: var(--brown);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    min-height: 82px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    color: var(--terracotta);
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a,
+.account-link {
+    font-size: 13px;
+    color: var(--muted);
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: var(--terracotta);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+}
+
+.cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brown);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 5px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.cart-count {
+    margin-left: 8px;
+    color: #D9E0C9;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 590px;
+    padding: 75px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    background: var(--cream);
+}
+
+.eyebrow,
+.section-eyebrow {
+    color: var(--terracotta);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.08;
+    margin: 22px 0;
+    font-weight: 600;
+}
+
+.hero h1 span,
+.welcome-section h2 span {
+    color: var(--terracotta);
+    font-style: italic;
+}
+
+.hero-content > p {
+    max-width: 440px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 23px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.primary-button {
+    background: var(--terracotta);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--terracotta-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    color: var(--brown);
+}
+
+.secondary-button:hover {
+    border-color: var(--terracotta);
+}
+
+.hero-note {
+    margin-top: 35px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.hero-note span {
+    color: var(--terracotta);
+    margin-right: 8px;
+}
+
+/* HERO IMAGE */
+
+.hero-visual {
+    position: relative;
+    min-width: 0;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    height: 410px;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 180px 180px 8px 8px;
+    background: #E5E8D9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-food-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-placeholder-content span {
+    font-size: 45px;
+    color: var(--terracotta);
+}
+
+.image-placeholder-content p {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.image-placeholder-content small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 25px;
+    left: -35px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: 7px;
+    box-shadow: 0 8px 30px #34463312;
+    max-width: calc(100% - 10px);
+}
+
+.floating-card > span {
+    font-size: 24px;
+    color: var(--terracotta);
+}
+
+.floating-card strong,
+.floating-card small {
+    display: block;
+}
+
+.floating-card strong {
+    font-size: 12px;
+}
+
+.floating-card small {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ================= WELCOME ================= */
+
+.welcome-section {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.welcome-section h2,
+.section-heading h2,
+.tiffin-banner h2,
+.contact-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    line-height: 1.25;
+    margin: 17px 0;
+}
+
+.welcome-section > p {
+    max-width: 570px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ================= MEALS ================= */
+
+.meals-section {
+    padding: 70px 9%;
+    background: #F1F0E7;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+}
+
+.text-link {
+    font-size: 12px;
+    color: var(--terracotta);
+    white-space: nowrap;
+}
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.meal-card {
+    min-width: 0;
+    transition: 0.3s;
+}
+
+.meal-card:hover {
+    transform: translateY(-5px);
+}
+
+.meal-placeholder {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: end;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.breakfast-placeholder {
+    background: #E9D9BF;
+}
+
+.lunch-placeholder,
+.dinner-placeholder {
+    background: #DCE1D5;
+}
+
+.meal-placeholder img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.meal-card:hover .meal-placeholder img {
+    transform: scale(1.06);
+}
+
+.meal-placeholder span {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    color: #526347;
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+}
+
+.meal-card h3 {
+    margin-top: 18px;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+}
+
+.meal-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* ================= TIFFIN BANNER ================= */
+
+.tiffin-banner {
+    margin: 85px 9%;
+    padding: 65px;
+    background: #E5E8D9;
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+}
+
+.tiffin-banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.tiffin-banner h2 {
+    font-size: 38px;
+}
+
+.tiffin-banner p,
+.contact-section p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.tiffin-decoration {
+    color: var(--sage);
+    font-size: 150px;
+}
+
+.tiffin-banner-image {
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.tiffin-banner-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.tiffin-banner-image:hover img {
+    transform: scale(1.05);
+}
+
+/* ================= CONTACT ================= */
+
+.contact-section {
+    padding: 85px 20px;
+    text-align: center;
+    background: var(--cream);
+}
+
+.contact-section h2 {
+    font-size: 36px;
+}
+
+.contact-section p {
+    margin: 15px 0 25px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    padding: 40px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    background: #49362B;
+    color: #F8F4EC;
+}
+
+.footer-brand h3 {
+    font-family: "Playfair Display", serif;
+}
+
+.footer p {
+    font-size: 12px;
+    color: #D5DDCC;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.footer-contact {
+    text-align: right;
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid #ffffff20;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* ================= BRAND MARQUEE ================= */
+
+.brand-marquee {
+    width: 100%;
+    overflow: hidden;
+    background: var(--terracotta);
+    padding: 22px 0;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-content {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.marquee-content span {
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--warm-white);
+    padding: 0 32px;
+}
+
+.brand-marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1000px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .hero {
+        gap: 35px;
+        padding: 65px 6%;
+    }
+
+    .hero-image-placeholder {
+        height: 350px;
+    }
+
+    .meals-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .meal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tiffin-banner {
+        margin-left: 6%;
+        margin-right: 6%;
+        padding: 45px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    .navbar {
+        min-height: 75px;
+        padding: 16px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .brand-icon {
+        font-size: 23px;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+        gap: 12px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 22px;
+        overflow-x: auto;
+        padding: 8px 0 10px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--sage) transparent;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .cart-button {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .account-link {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 11vw, 62px);
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-visual {
+        margin: 0 12px;
+    }
+
+    .hero-image-placeholder {
+        height: auto;
+        aspect-ratio: 1 / 1.05;
+        min-height: 260px;
+        border-radius: 140px 140px 8px 8px;
+    }
+
+    .hero-food-image {
+        min-height: 0;
+    }
+
+    .floating-card {
+        left: -12px;
+        bottom: 15px;
+        padding: 13px 15px;
+    }
+
+    .welcome-section {
+        padding: 70px 7%;
+    }
+
+    .welcome-section h2,
+    .contact-section h2 {
+        font-size: 33px;
+    }
+
+    .welcome-section > p {
+        font-size: 13px;
+    }
+
+    .meals-section {
+        padding: 60px 7%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .meal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 16px;
+    }
+
+    .meal-placeholder {
+        height: auto;
+        aspect-ratio: 1 / 0.9;
+        min-height: 150px;
+        padding: 12px;
+    }
+
+    .meal-placeholder span {
+        font-size: 24px;
+        top: 12px;
+        left: 12px;
+    }
+
+    .meal-card h3 {
+        font-size: 19px;
+    }
+
+    .meal-card p {
+        line-height: 1.6;
+    }
+
+    .tiffin-banner {
+        margin: 55px 6%;
+        padding: 32px 24px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .tiffin-banner h2 {
+        font-size: 31px;
+    }
+
+    .tiffin-decoration {
+        display: none;
+    }
+
+    .tiffin-banner-image {
+        height: auto;
+        aspect-ratio: 1.4 / 1;
+    }
+
+    .contact-section {
+        padding: 65px 7%;
+    }
+
+    .contact-section h2 {
+        font-size: 31px;
+    }
+
+    .footer {
+        padding: 35px 7%;
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .footer-contact {
+        text-align: left;
+    }
+
+    .copyright {
+        grid-column: 1;
+    }
+
+    .marquee-content span {
+        font-size: 17px;
+        padding: 0 22px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 420px) {
+    .navbar {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .brand {
+        font-size: 17px;
+        gap: 6px;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .cart-button {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .account-link {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+
+    .hero-note {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .floating-card {
+        gap: 8px;
+        padding: 11px;
+    }
+
+    .meal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .meal-placeholder {
+        aspect-ratio: 1.35 / 1;
+    }
+
+    .tiffin-banner {
+        padding: 28px 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 29px;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
