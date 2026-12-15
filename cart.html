@@ -33,11 +33,16 @@
     </nav>
 
     <div class="nav-actions">
-        <a href="account.html" class="account-link">Account</a>
-        <a href="cart.html" class="cart-button active">
-            Cart <span class="cart-count" id="cart-count">0</span>
+    <div id="nav-auth">
+        <a href="login.html" class="account-link">
+            Login / Sign Up
         </a>
     </div>
+
+    <a href="cart.html" class="cart-button active">
+        Cart <span class="cart-count" id="cart-count">0</span>
+    </a>
+</div>
 </header>
 
 
@@ -145,8 +150,11 @@
 </footer>
 
 
-<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth-guard.js"></script>
 <script src="js/cart.js"></script>
+<script src="js/nav-auth.js"></script>
 
 </body>
 </html>

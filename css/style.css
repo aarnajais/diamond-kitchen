@@ -877,3 +877,89 @@ a {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* =====================================
+   ACCOUNT NAVIGATION DROPDOWN
+===================================== */
+
+#nav-auth {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.account-dropdown {
+    position: relative;
+}
+
+.account-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.account-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-dropdown summary:hover {
+    color: var(--terracotta);
+}
+
+.account-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: 0;
+    width: 205px;
+    padding: 9px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    box-shadow: 0 12px 35px rgba(73, 54, 43, 0.12);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-dropdown-menu a,
+.account-dropdown-menu button {
+    display: block;
+    width: 100%;
+    padding: 12px 13px;
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    text-align: left;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.account-dropdown-menu a:hover,
+.account-dropdown-menu button:hover {
+    background: var(--cream);
+    color: var(--terracotta);
+}
+
+.account-dropdown-menu button {
+    border-top: 1px solid var(--border);
+    margin-top: 5px;
+    color: var(--terracotta-dark);
+}
+
+.account-dropdown-menu button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Mobile dropdown */
+
+@media (max-width: 700px) {
+    .account-dropdown-menu {
+        right: 0;
+        width: 190px;
+        top: calc(100% + 12px);
+    }
+}

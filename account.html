@@ -12,16 +12,35 @@
 
 <body>
 
+
 <header class="account-header">
     <a href="index.html" class="brand">Diamond Kitchen</a>
 
     <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="cart.html">Cart</a>
-        <button id="logout-btn">Logout</button>
-    </nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="cart.html">Cart</a>
+
+    <div id="nav-auth">
+        <details class="account-dropdown">
+            <summary class="account-link">
+                My Account ▾
+            </summary>
+
+            <div class="account-dropdown-menu">
+                <a href="#profile">My Profile</a>
+                <a href="#addresses">Saved Addresses</a>
+                <a href="#orders">My Orders</a>
+                <a href="#subscriptions">Tiffin Subscriptions</a>
+            </div>
+        </details>
+    </div>
+
+    <button id="logout-btn" type="button">Logout</button>
+
+</nav>
 </header>
+
 
 <main class="account-container">
 
@@ -241,9 +260,12 @@
     <p>© 2026 Diamond Kitchen. Freshly Home-Made, Delivered with Care.</p>
 </footer>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
+<script src="js/auth-guard.js"></script>
 <script src="js/account.js"></script>
+<script src="js/nav-auth.js"></script>
 
 </body>
 </html>

@@ -167,8 +167,7 @@ signupForm.addEventListener("submit", async event => {
                     phone: phone
                 },
 
-                emailRedirectTo:
-                    window.location.origin + "/login.html"
+                emailRedirectTo: new URL("./login.html", window.location.href).href
             }
 
         });
@@ -183,7 +182,7 @@ signupForm.addEventListener("submit", async event => {
 
             signupForm.reset();
 
-            window.location.href = "index.html";
+            window.location.href = "account.html";
 
         } else if (data.user) {
 
