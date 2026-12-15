@@ -5,27 +5,50 @@
 
 const accountSupabase = window.supabaseClient;
 
+
 // TAB SWITCHING
 
 const accountTabs = document.querySelectorAll(".account-tab");
 const accountPanels = document.querySelectorAll(".account-panel");
 
+function activateAccountTab(target, updateHash = true) {
+    const targetPanel = document.getElementById(target);
+
+    if (!targetPanel || !targetPanel.classList.contains("account-panel")) {
+        return;
+    }
+
+    accountTabs.forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === target);
+    });
+
+    accountPanels.forEach(panel => {
+        panel.classList.toggle("active", panel.id === target);
+    });
+
+    if (updateHash && window.location.hash !== `#${target}`) {
+        history.replaceState(null, "", `#${target}`);
+    }
+}
+
+// Sidebar tab clicks
 accountTabs.forEach(tab => {
     tab.addEventListener("click", () => {
-        const target = tab.dataset.tab;
-
-        accountTabs.forEach(item => item.classList.remove("active"));
-        accountPanels.forEach(panel => panel.classList.remove("active"));
-
-        tab.classList.add("active");
-
-        const targetPanel = document.getElementById(target);
-
-        if (targetPanel) {
-            targetPanel.classList.add("active");
-        }
+        activateAccountTab(tab.dataset.tab);
     });
 });
+
+// Dropdown links and direct URL hashes
+function activateTabFromHash() {
+    const target = window.location.hash.replace("#", "") || "profile";
+    activateAccountTab(target, false);
+}
+
+window.addEventListener("hashchange", activateTabFromHash);
+
+// Activate the correct section when the page first loads
+activateTabFromHash();
+
 
 
 // LOAD CUSTOMER PROFILE

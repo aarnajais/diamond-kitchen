@@ -879,9 +879,7 @@ a {
 }
 
 
-/* =====================================
-   ACCOUNT NAVIGATION DROPDOWN
-===================================== */
+/* ACCOUNT NAVIGATION DROPDOWN */
 
 #nav-auth {
     position: relative;
@@ -908,6 +906,7 @@ a {
 }
 
 .account-dropdown-menu {
+    display: none;
     position: absolute;
     top: calc(100% + 16px);
     right: 0;
@@ -917,9 +916,12 @@ a {
     border: 1px solid var(--border);
     border-radius: 7px;
     box-shadow: 0 12px 35px rgba(73, 54, 43, 0.12);
-    z-index: 100;
-    display: flex;
+    z-index: 1000;
     flex-direction: column;
+}
+
+.account-dropdown[open] .account-dropdown-menu {
+    display: flex;
 }
 
 .account-dropdown-menu a,
@@ -931,6 +933,7 @@ a {
     background: transparent;
     color: var(--brown);
     text-align: left;
+    font-family: inherit;
     font-size: 13px;
     text-decoration: none;
     cursor: pointer;
@@ -949,17 +952,9 @@ a {
     color: var(--terracotta-dark);
 }
 
-.account-dropdown-menu button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
-
-/* Mobile dropdown */
-
 @media (max-width: 700px) {
     .account-dropdown-menu {
         right: 0;
         width: 190px;
-        top: calc(100% + 12px);
     }
 }

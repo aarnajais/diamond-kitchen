@@ -618,3 +618,72 @@
 .order-detail-items p {
     color: #49362B;
 }
+
+
+
+/* =====================================
+   ACCOUNT NAVIGATION DROPDOWN
+===================================== */
+
+.account-header nav #nav-auth {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.account-header nav .account-dropdown {
+    position: relative;
+}
+
+.account-header nav .account-dropdown summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.account-header nav .account-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-header nav .account-dropdown-menu {
+    display: none !important;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 215px;
+    padding: 9px;
+    background: #FFFCF7;
+    border: 1px solid #E9E0D4;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(73, 54, 43, 0.12);
+    z-index: 9999;
+    flex-direction: column;
+}
+
+.account-header nav .account-dropdown[open] .account-dropdown-menu {
+    display: flex !important;
+}
+
+.account-header nav .account-dropdown-menu a {
+    display: block;
+    width: 100%;
+    padding: 12px 13px;
+    color: #49362B;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 5px;
+}
+
+.account-header nav .account-dropdown-menu a:hover {
+    background: #F8F4EC;
+    color: #B96749;
+}
+
+@media (max-width: 768px) {
+    .account-header nav .account-dropdown-menu {
+        right: 0;
+        width: 190px;
+    }
+}
