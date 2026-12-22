@@ -146,6 +146,14 @@ signupForm.addEventListener("submit", async event => {
 
     const phone = document.getElementById("signup-phone")
         .value.trim();
+    
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+    showAuthMessage(
+        "Please enter a valid 10-digit mobile number.",
+        "error"
+    );
+    return;
+    }
 
     const password = document.getElementById("signup-password").value;
 
@@ -239,6 +247,73 @@ async function checkExistingSession() {
 
 }
 
+
+// FORGOT PASSWORD
+
+const forgotPasswordButton = document.getElementById("forgot-password-btn");
+
+forgotPasswordButton.addEventListener("click", async () => {
+
+    const email = document.getElementById("login-email")
+        .value.trim().toLowerCase();
+
+    if (!email) {
+        showAuthMessage(
+            "Please enter your email address first.",
+            "error"
+        );
+        document.getElementById("login-email").focus();
+        return;
+    }
+
+    if (!dkSupabase) {
+        showAuthMessage(
+            "Connection unavailable. Please try again.",
+            "error"
+        );
+        return;
+    }
+
+    forgotPasswordButton.disabled = true;
+    forgotPasswordButton.textContent = "Sending...";
+
+    try {
+
+        const redirectURL = new URL(
+            "reset-password.html",
+            window.location.href
+        ).href;
+
+        const { error } = await dkSupabase.auth.resetPasswordForEmail(
+            email,
+            {
+                redirectTo: redirectURL
+            }
+        );
+
+        if (error) throw error;
+
+        showAuthMessage(
+            "If an account exists for this email, a password reset link will be sent."
+        );
+
+    } catch (error) {
+
+        console.error("Password recovery error:", error);
+
+        showAuthMessage(
+            error.message || "Unable to send reset email. Please try again.",
+            "error"
+        );
+
+    } finally {
+
+        forgotPasswordButton.disabled = false;
+        forgotPasswordButton.textContent = "Forgot Password?";
+
+    }
+
+});
 
 // INITIALIZE
 checkExistingSession();

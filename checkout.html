@@ -175,18 +175,20 @@
                                 placeholder="Your city or town"
                                 required
                             >
-                        </div>
+                        </div>  
+
+
 
                         <div class="form-field">
-                            <label for="pincode">PIN code</label>
-                            <input
-                                type="text"
-                                id="pincode"
-                                placeholder="6-digit PIN code"
-                                pattern="[0-9]{6}"
-                                maxlength="6"
-                                required
-                            >
+                            <label for="pincode">Select Delivery PINCODE</label>
+                            
+                            <select id="pincode" required>
+                                <option value="">Choose your delivery location</option>
+                                <option value="140507">Dera Bassi — ₹30</option>
+                                <option value="160104">Dhakoli — ₹50</option>
+                                <option value="140603">Zirakpur — ₹100</option>
+                                <option value="134109">Panchkula — ₹100</option>
+                            </select>
                         </div>
 
                         <div class="form-field full-width">
@@ -200,7 +202,7 @@
                                 placeholder="Any directions that may help our delivery team?"
                             ></textarea>
                         </div>
-
+                        
                     </div>
 
                 </div>
@@ -261,14 +263,18 @@
                             value="upi"
                             required
                         >
-                        <span>
-                            <strong>UPI</strong>
-                            <small>
-                                Payment details will be shared after confirmation.
-                            </small>
+                        <span> <strong>UPI</strong>
+                            <small> Pay using your preferred UPI app.                            </small>
                         </span>
                     </label>
-
+                    
+                    <label class="payment-option">
+                    <input type="radio" name="payment" value="qr">
+                    <span> <strong>QR Code</strong>
+                    <small>Scan our Diamond Kitchen QR code to pay.</small>
+                    </span>
+                    </label>
+                    
                     <label class="payment-option">
                         <input
                             type="radio"

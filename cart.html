@@ -101,9 +101,23 @@
                 <strong id="food-total">To be confirmed</strong>
             </div>
 
+            <div class="delivery-location">
+            <label for="cart-pincode">Select Delivery Location</label>
+
+            <select id="cart-pincode">
+                <option value="">Choose your location</option>
+                <option value="140507">Dera Bassi — ₹30</option>
+                <option value="160104">Dhakoli — ₹50</option>
+                <option value="140603">Zirakpur — ₹100</option>
+                <option value="134109">Panchkula — ₹100</option>
+            </select>
+
+            <p id="cart-pincode-message" class="price-note"></p>
+            </div>
+
             <div class="summary-row">
-                <span>Delivery</span>
-                <strong>Calculated at checkout</strong>
+                <span>Delivery charge</span>
+                <strong id="delivery-total">Select location</strong>
             </div>
 
             <div class="summary-divider"></div>
@@ -121,10 +135,6 @@
             <button class="checkout-button" id="checkout-button" type="button">
                 Proceed to Checkout
             </button>
-
-            <p class="checkout-note">
-                Checkout will be available once item prices are configured.
-            </p>
 
         </aside>
 

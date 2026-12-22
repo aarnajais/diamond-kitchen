@@ -72,27 +72,99 @@
 
         <div class="account-content">
 
-            <section class="account-panel active" id="profile">
-                <h2>My Profile</h2>
-                <p>Your personal account information.</p>
+            
+<section class="account-panel active" id="profile">
 
-                <div class="profile-details">
-                    <div>
-                        <label>Full Name</label>
-                        <p id="profile-name">Loading...</p>
-                    </div>
+    <div class="profile-heading">
+        <div>
+            <h2>My Profile</h2>
+            <p>Your personal account information.</p>
+        </div>
 
-                    <div>
-                        <label>Email Address</label>
-                        <p id="profile-email">Loading...</p>
-                    </div>
+        <button type="button" class="primary-btn" id="edit-profile-btn">
+            Edit Profile
+        </button>
+    </div>
 
-                    <div>
-                        <label>Phone Number</label>
-                        <p id="profile-phone">Loading...</p>
-                    </div>
-                </div>
-            </section>
+    <div class="profile-details">
+
+        <div>
+            <label>Full Name</label>
+            <p id="profile-name">Loading...</p>
+        </div>
+
+        <div>
+            <label>Email Address</label>
+            <p id="profile-email">Loading...</p>
+        </div>
+
+        <div>
+            <label>Phone Number</label>
+            <p id="profile-phone">Loading...</p>
+        </div>
+
+    </div>
+
+    <div class="profile-edit-container" id="profile-edit-container" hidden>
+
+        <h3>Edit Personal Information</h3>
+
+        <form id="profile-edit-form">
+
+            <div class="form-group">
+                <label for="edit-profile-name">Full Name</label>
+                <input
+                    type="text"
+                    id="edit-profile-name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="edit-profile-phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="edit-profile-phone"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    minlength="10"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="edit-profile-email"
+                    readonly
+                >
+                <small>Email changes require account verification.</small>
+            </div>
+
+            <div class="address-form-actions">
+
+                <button type="submit" class="primary-btn" id="save-profile-btn">
+                    Save Changes
+                </button>
+
+                <button type="button" id="cancel-profile-edit">
+                    Cancel
+                </button>
+
+            </div>
+
+            <p id="profile-edit-message" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
 
             
 <section class="account-panel" id="addresses">

@@ -1,12 +1,19 @@
 
 const CART_STORAGE_KEY = "diamond-kitchen-cart";
+const DELIVERY_PIN_KEY = "diamond-kitchen-delivery-pincode";
+
+const DELIVERY_CHARGES = {
+    "140507": 30,
+    "160104": 50,
+    "140603": 100,
+    "134109": 100
+};
 
 function getCart() {
     try {
         const savedCart = JSON.parse(
             localStorage.getItem(CART_STORAGE_KEY) || "[]"
         );
-
         return Array.isArray(savedCart) ? savedCart : [];
     } catch {
         return [];
@@ -18,16 +25,21 @@ function saveCart(cart) {
     renderCart();
 }
 
-// ADD ITEMS TO CART
+function getSavedPincode() {
+    return localStorage.getItem(DELIVERY_PIN_KEY) || "";
+}
+
+function getDeliveryCharge(pin) {
+    return Object.prototype.hasOwnProperty.call(DELIVERY_CHARGES, pin)
+        ? DELIVERY_CHARGES[pin]
+        : null;
+}
 
 window.addToCart = function (item) {
     const cart = getCart();
 
     if (item.type === "tiffin") {
-        cart.push({
-            ...item,
-            quantity: 1
-        });
+        cart.push({ ...item, quantity: 1 });
     } else {
         const existingItem = cart.find(
             product => product.id === item.id &&
@@ -37,43 +49,29 @@ window.addToCart = function (item) {
         if (existingItem) {
             existingItem.quantity += 1;
         } else {
-            cart.push({
-                ...item,
-                quantity: 1
-            });
+            cart.push({ ...item, quantity: 1 });
         }
     }
 
     saveCart(cart);
 };
 
-// CHANGE QUANTITY
-
 function changeQuantity(id, change) {
     let cart = getCart();
 
     cart = cart.map(item => {
         if (item.id === id && item.type !== "tiffin") {
-            return {
-                ...item,
-                quantity: item.quantity + change
-            };
+            return { ...item, quantity: item.quantity + change };
         }
-
         return item;
     }).filter(item => item.quantity > 0);
 
     saveCart(cart);
 }
 
-// REMOVE ITEM
-
 function removeCartItem(id) {
-    const cart = getCart().filter(item => item.id !== id);
-    saveCart(cart);
+    saveCart(getCart().filter(item => item.id !== id));
 }
-
-// ESCAPE HTML
 
 function escapeCartText(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -85,7 +83,67 @@ function escapeCartText(value) {
     })[character]);
 }
 
-// RENDER CART
+function updateDeliverySummary() {
+    const input = document.getElementById("cart-pincode");
+    const message = document.getElementById("cart-pincode-message");
+    const deliveryTotal = document.getElementById("delivery-total");
+    const estimatedTotal = document.getElementById("estimated-total");
+
+    if (!input || !deliveryTotal) return;
+
+    const pin = input.value.trim();
+    const charge = getDeliveryCharge(pin);
+
+    let messageText = "";
+    let messageType = "";
+
+    if (!pin) {
+        deliveryTotal.textContent = "Enter PIN";
+    } else if (!/^\d{6}$/.test(pin)) {
+        deliveryTotal.textContent = "Invalid PIN";
+        messageText = "Please enter a valid 6-digit PIN code.";
+        messageType = "error";
+    } else if (charge === null) {
+        deliveryTotal.textContent = "Unavailable";
+        messageText = "Delivery is not currently available for this PIN code.";
+        messageType = "error";
+    } else {
+        deliveryTotal.textContent = `₹${charge}`;
+        messageText = `Delivery available. Charge: ₹${charge}.`;
+        messageType = "success";
+    }
+
+    if (message) {
+        message.textContent = messageText;
+        message.className = `price-note ${messageType}`;
+    }
+
+    const cart = getCart();
+    let subtotal = 0;
+
+    const hasUnpricedItems = cart.some(item => {
+        const price = Number(item.price);
+        const valid = item.price != null &&
+            Number.isFinite(price) && price >= 0;
+
+        if (valid) {
+            subtotal += price * Number(item.quantity || 1);
+        }
+
+        return !valid;
+    });
+
+    if (estimatedTotal) {
+        if (hasUnpricedItems) {
+            estimatedTotal.textContent = "Pending";
+        } else if (charge === null) {
+            estimatedTotal.textContent = pin ? "Unavailable" : "Enter PIN";
+        } else {
+            estimatedTotal.textContent =
+                `₹${(subtotal + charge).toLocaleString("en-IN")}`;
+        }
+    }
+}
 
 function renderCart() {
     const cart = getCart();
@@ -96,14 +154,12 @@ function renderCart() {
     if (!cartContainer) return;
 
     const totalQuantity = cart.reduce(
-        (total, item) => total + item.quantity,
-        0
+        (total, item) => total + Number(item.quantity || 0), 0
     );
 
     const countLabel = document.getElementById("cart-item-count");
     const summaryCount = document.getElementById("summary-count");
     const foodTotal = document.getElementById("food-total");
-    const estimatedTotal = document.getElementById("estimated-total");
     const checkoutButton = document.getElementById("checkout-button");
     const priceNote = document.getElementById("price-note");
 
@@ -112,11 +168,9 @@ function renderCart() {
             `${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`;
     }
 
-    if (summaryCount) {
-        summaryCount.textContent = totalQuantity;
-    }
+    if (summaryCount) summaryCount.textContent = totalQuantity;
 
-    if (cart.length === 0) {
+    if (!cart.length) {
         cartContainer.innerHTML = `
             <div class="cart-empty">
                 <div class="empty-icon">✦</div>
@@ -129,39 +183,27 @@ function renderCart() {
         `;
 
         if (foodTotal) foodTotal.textContent = "₹0";
-        if (estimatedTotal) estimatedTotal.textContent = "₹0";
         if (checkoutButton) checkoutButton.disabled = true;
+        if (priceNote) priceNote.textContent = "Add something delicious to get started.";
 
-        if (priceNote) {
-            priceNote.textContent =
-                "Add something delicious to get started.";
-        }
-
+        updateDeliverySummary();
         return;
     }
 
     let subtotal = 0;
     let hasUnpricedItems = false;
-    let hasTiffinItems = false;
 
     cartContainer.innerHTML = cart.map(item => {
         const isTiffin = item.type === "tiffin";
         const price = Number(item.price);
 
-        const hasPrice =
-            item.price !== null &&
-            item.price !== undefined &&
-            Number.isFinite(price) &&
-            price >= 0;
+        const hasPrice = item.price != null &&
+            Number.isFinite(price) && price >= 0;
 
         if (hasPrice) {
-            subtotal += price * item.quantity;
+            subtotal += price * Number(item.quantity || 1);
         } else {
             hasUnpricedItems = true;
-        }
-
-        if (isTiffin) {
-            hasTiffinItems = true;
         }
 
         const details = isTiffin
@@ -176,9 +218,7 @@ function renderCart() {
 
         return `
             <article class="cart-item">
-                <div class="cart-item-icon">
-                    ${isTiffin ? "♨" : "✦"}
-                </div>
+                <div class="cart-item-icon">${isTiffin ? "♨" : "✦"}</div>
 
                 <div class="cart-item-info">
                     <span class="cart-item-type">
@@ -214,7 +254,7 @@ function renderCart() {
                 <div class="cart-item-price">
                     ${
                         hasPrice
-                            ? `₹${(price * item.quantity).toLocaleString("en-IN")}`
+                            ? `₹${(price * Number(item.quantity || 1)).toLocaleString("en-IN")}`
                             : "Price to be confirmed"
                     }
                 </div>
@@ -228,30 +268,19 @@ function renderCart() {
             : `₹${subtotal.toLocaleString("en-IN")}`;
     }
 
-    if (estimatedTotal) {
-    estimatedTotal.textContent = hasUnpricedItems
-        ? "Pending"
-        : `₹${subtotal.toLocaleString("en-IN")}`;
-}
-
-    // Allow navigation whenever the cart has items.
-    // Checkout performs its own validation before order placement.
-    if (checkoutButton) {
-        checkoutButton.disabled = false;
-    }
+    if (checkoutButton) checkoutButton.disabled = false;
 
     if (priceNote) {
-    priceNote.textContent =
-        "Estimated total includes food only. Delivery charges will be added once confirmed.";
-}
-}
+        priceNote.textContent =
+            "Estimated total includes food and delivery where available.";
+    }
 
-// UPDATE CART COUNT
+    updateDeliverySummary();
+}
 
 function updateCartCount(cart) {
     const count = cart.reduce(
-        (total, item) => total + item.quantity,
-        0
+        (total, item) => total + Number(item.quantity || 0), 0
     );
 
     document.querySelectorAll(".cart-count").forEach(element => {
@@ -259,51 +288,56 @@ function updateCartCount(cart) {
     });
 }
 
-// QUANTITY AND REMOVE BUTTONS
-
 document.addEventListener("click", event => {
     const button = event.target.closest("[data-action]");
-
     if (!button) return;
 
     const id = button.dataset.id;
     const action = button.dataset.action;
 
-    if (action === "increase") {
-        changeQuantity(id, 1);
-    }
-
-    if (action === "decrease") {
-        changeQuantity(id, -1);
-    }
-
-    if (action === "remove") {
-        removeCartItem(id);
-    }
+    if (action === "increase") changeQuantity(id, 1);
+    if (action === "decrease") changeQuantity(id, -1);
+    if (action === "remove") removeCartItem(id);
 });
 
-// CHECKOUT BUTTON CONNECTION
-
 document.addEventListener("DOMContentLoaded", () => {
-    const checkoutButton = document.getElementById("checkout-button");
+    const pincodeSelect = document.getElementById("cart-pincode");
 
-    if (!checkoutButton) return;
+if (pincodeSelect) {
+    // Restore previously selected delivery location
+    const savedPin = localStorage.getItem(DELIVERY_PIN_KEY);
 
+    if (savedPin && DELIVERY_CHARGES[savedPin] !== undefined) {
+        pincodeSelect.value = savedPin;
+    }
+
+    pincodeSelect.addEventListener("change", () => {
+        const selectedPin = pincodeSelect.value;
+
+        if (selectedPin) {
+            localStorage.setItem(DELIVERY_PIN_KEY, selectedPin);
+        } else {
+            localStorage.removeItem(DELIVERY_PIN_KEY);
+        }
+
+        updateDeliverySummary();
+    });
+}
+const checkoutButton = document.getElementById("checkout-button");
+
+if (checkoutButton) {
     checkoutButton.addEventListener("click", () => {
-        const cart = getCart();
-
-        if (cart.length === 0) {
+        if (!getCart().length) {
             alert("Your cart is empty.");
             return;
         }
 
         window.location.href = "checkout.html";
     });
+}
 
-    renderCart();
+renderCart();
 });
-
-// GLOBAL CART FUNCTIONS
 
 window.DKCart = {
     getCart,

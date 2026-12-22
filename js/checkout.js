@@ -9,12 +9,20 @@ function escapeCheckoutText(value) {
     })[character]);
 }
 
+// =====================================
+// DOM ELEMENTS
+// =====================================
+
 const checkoutForm = document.getElementById("checkout-form");
 const pincodeInput = document.getElementById("pincode");
 const pincodeMessage = document.getElementById("pincode-message");
 
 const savedAddressList = document.getElementById("saved-address-list");
 const newAddressForm = document.getElementById("new-address-form");
+
+// =====================================
+// CHECKOUT STATE
+// =====================================
 
 let currentZone = null;
 let currentUser = null;
@@ -23,49 +31,22 @@ let savedAddresses = [];
 
 let deliveryCheckRequest = 0;
 
-// =====================================
-// DELIVERY CHARGE CALCULATION
-// =====================================
-
-function calculateDeliveryCharge(distanceKm) {
-    if (
-        typeof distanceKm !== "number" ||
-        !Number.isFinite(distanceKm) ||
-        distanceKm < 0
-    ) {
-        return null;
-    }
-
-    if (distanceKm <= 3) return 0;
-    if (distanceKm <= 10) return 148;
-    if (distanceKm <= 15) return 187;
-
-    return 187 + Math.ceil(distanceKm - 15) * 20;
-}
+let checkoutSubtotal = 0;
+let checkoutHasUnpricedItems = false;
 
 // =====================================
-// DELIVERY ZONE DISTANCES
+// DELIVERY CHARGES
 // =====================================
-
-// Replace null only after the kitchen owner confirms
-// the approximate distance from the kitchen.
-
-const DELIVERY_ZONE_DISTANCES = {
-    "140507": null,
-    "140603": null,
-    "160104": null,
-    "134109": null
-};
 
 function getDeliveryChargeForPincode(pincode) {
-    const distanceKm =
-        DELIVERY_ZONE_DISTANCES[String(pincode || "").trim()];
+    const pin = String(pincode || "").trim();
 
-    if (distanceKm === undefined || distanceKm === null) {
-        return null;
-    }
-
-    return calculateDeliveryCharge(distanceKm);
+    return Object.prototype.hasOwnProperty.call(
+        DELIVERY_CHARGES,
+        pin
+    )
+        ? DELIVERY_CHARGES[pin]
+        : null;
 }
 
 // =====================================
@@ -136,9 +117,43 @@ function renderDeliverySchedule(cart) {
             <h4>${escapeCheckoutText(
                 slot.charAt(0).toUpperCase() + slot.slice(1)
             )}</h4>
+
             <p>${DELIVERY_WINDOWS[slot]}</p>
         </div>
     `).join("");
+}
+
+// =====================================
+// CHECKOUT TOTALS
+// =====================================
+
+function updateCheckoutTotals() {
+    const deliveryElement = document.getElementById(
+        "checkout-delivery"
+    );
+
+    const estimatedTotal = document.getElementById(
+        "checkout-estimated-total"
+    );
+
+    const charge = currentZone
+        ? currentZone.estimated_delivery_charge
+        : null;
+
+    if (deliveryElement) {
+        deliveryElement.textContent = charge === null
+            ? "Select location"
+            : `₹${charge.toLocaleString("en-IN")}`;
+    }
+
+    if (estimatedTotal) {
+        if (checkoutHasUnpricedItems || charge === null) {
+            estimatedTotal.textContent = "Pending";
+        } else {
+            estimatedTotal.textContent =
+                `₹${(checkoutSubtotal + charge).toLocaleString("en-IN")}`;
+        }
+    }
 }
 
 // =====================================
@@ -151,6 +166,7 @@ function renderCheckoutSummary() {
     const container = document.getElementById("checkout-items");
     const count = document.getElementById("checkout-count");
     const notice = document.getElementById("tiffin-date-notice");
+    const foodTotal = document.getElementById("checkout-food-total");
 
     if (!container) return;
 
@@ -159,14 +175,11 @@ function renderCheckoutSummary() {
         0
     );
 
-    if (count) count.textContent = totalQuantity;
+    if (count) {
+        count.textContent = totalQuantity;
+    }
 
     renderDeliverySchedule(cart);
-
-    const foodTotal = document.getElementById("checkout-food-total");
-    const estimatedTotal = document.getElementById(
-        "checkout-estimated-total"
-    );
 
     if (!cart.length) {
         container.innerHTML = `
@@ -176,10 +189,13 @@ function renderCheckoutSummary() {
             </p>
         `;
 
+        checkoutSubtotal = 0;
+        checkoutHasUnpricedItems = false;
+
         if (notice) notice.hidden = true;
         if (foodTotal) foodTotal.textContent = "₹0";
-        if (estimatedTotal) estimatedTotal.textContent = "₹0";
 
+        updateCheckoutTotals();
         return;
     }
 
@@ -189,10 +205,9 @@ function renderCheckoutSummary() {
         today.getTime() - today.getTimezoneOffset() * 60000
     ).toISOString().split("T")[0];
 
-    let tiffinIndex = 0;
     let subtotal = 0;
 
-    container.innerHTML = cart.map(item => {
+    container.innerHTML = cart.map((item, index) => {
         const isTiffin = item.type === "tiffin";
 
         const details = isTiffin
@@ -206,8 +221,6 @@ function renderCheckoutSummary() {
         let dateField = "";
 
         if (isTiffin) {
-            const index = tiffinIndex++;
-
             dateField = `
                 <div class="form-field tiffin-start-date">
                     <label for="tiffin-start-${index}">
@@ -233,7 +246,7 @@ function renderCheckoutSummary() {
             item.price !== null &&
             item.price !== undefined &&
             Number.isFinite(price) &&
-            price >= 0;
+            price > 0;
 
         const quantity = isTiffin
             ? 1
@@ -243,11 +256,14 @@ function renderCheckoutSummary() {
             ? price * quantity
             : 0;
 
-        if (hasPrice) subtotal += itemTotal;
+        if (hasPrice) {
+            subtotal += itemTotal;
+        }
 
         return `
             <div class="checkout-summary-item">
                 <h4>${escapeCheckoutText(item.name)}</h4>
+
                 <p>${escapeCheckoutText(details)}</p>
 
                 ${
@@ -269,20 +285,21 @@ function renderCheckoutSummary() {
         `;
     }).join("");
 
-    const hasUnpricedItems = cart.some(item =>
-        item.price == null ||
-        !Number.isFinite(Number(item.price))
-    );
+    checkoutHasUnpricedItems = cart.some(item => {
+        const price = Number(item.price);
+
+        return (
+            item.price == null ||
+            !Number.isFinite(price) ||
+            price <= 0
+        );
+    });
+
+    checkoutSubtotal = subtotal;
 
     if (foodTotal) {
-        foodTotal.textContent = hasUnpricedItems
+        foodTotal.textContent = checkoutHasUnpricedItems
             ? `₹${subtotal.toLocaleString("en-IN")} + unpriced items`
-            : `₹${subtotal.toLocaleString("en-IN")}`;
-    }
-
-    if (estimatedTotal) {
-        estimatedTotal.textContent = hasUnpricedItems
-            ? "Pending"
             : `₹${subtotal.toLocaleString("en-IN")}`;
     }
 
@@ -291,6 +308,8 @@ function renderCheckoutSummary() {
             item => item.type === "tiffin"
         );
     }
+
+    updateCheckoutTotals();
 }
 
 renderCheckoutSummary();
@@ -310,7 +329,13 @@ function setAddressFormEditable(editable) {
     ].forEach(id => {
         const field = document.getElementById(id);
 
-        if (field) field.readOnly = !editable;
+        if (!field) return;
+
+        if (field.tagName === "SELECT") {
+            field.disabled = !editable;
+        } else {
+            field.readOnly = !editable;
+        }
     });
 }
 
@@ -327,8 +352,7 @@ function fillAddressForm(address) {
     document.getElementById("city").value =
         address.city || "";
 
-    document.getElementById("pincode").value =
-        address.pincode || "";
+    pincodeInput.value = address.pincode || "";
 
     document.getElementById("delivery-instructions").value =
         address.delivery_instructions || "";
@@ -349,7 +373,9 @@ function clearAddressForm() {
     ].forEach(id => {
         const field = document.getElementById(id);
 
-        if (field) field.value = "";
+        if (field) {
+            field.value = "";
+        }
     });
 
     setAddressFormEditable(true);
@@ -358,7 +384,23 @@ function clearAddressForm() {
     deliveryCheckRequest++;
 
     showPinMessage("");
+    updateCheckoutTotals();
+
+    const savedPin = localStorage.getItem(DELIVERY_PIN_KEY);
+
+    if (
+        savedPin &&
+        getDeliveryChargeForPincode(savedPin) !== null &&
+        pincodeInput
+    ) {
+        pincodeInput.value = savedPin;
+        checkDeliveryZone();
+    }
 }
+
+// =====================================
+// SAVED ADDRESS DISPLAY
+// =====================================
 
 function renderSavedAddresses() {
     if (!savedAddressList) return;
@@ -384,8 +426,10 @@ function renderSavedAddresses() {
             <p class="summary-loading">
                 No saved addresses yet. Enter a new address below.
             </p>
+
             ${newAddressOption}
         `;
+
         return;
     }
 
@@ -431,8 +475,6 @@ function renderSavedAddresses() {
     ).forEach(radio => {
         radio.addEventListener("change", () => {
             if (radio.value === "new") {
-                selectedAddressId = null;
-                clearAddressForm();
                 return;
             }
 
@@ -443,6 +485,7 @@ function renderSavedAddresses() {
             if (!address) return;
 
             selectedAddressId = address.id;
+
             fillAddressForm(address);
         });
     });
@@ -471,6 +514,7 @@ async function loadSavedAddresses() {
                     Please <a href="login.html">log in</a>
                     to access your saved addresses.
                 </p>
+
                 <p>You can also enter a new address below.</p>
             `;
 
@@ -514,17 +558,20 @@ async function loadSavedAddresses() {
             fillAddressForm(defaultAddress);
         } else {
             selectedAddressId = null;
+
             clearAddressForm();
         }
 
         renderSavedAddresses();
 
-        const { data: profile, error: profileError } =
-            await window.supabaseClient
-                .from("profiles")
-                .select("full_name, phone, email")
-                .eq("id", user.id)
-                .maybeSingle();
+        const {
+            data: profile,
+            error: profileError
+        } = await window.supabaseClient
+            .from("profiles")
+            .select("full_name, phone, email")
+            .eq("id", user.id)
+            .maybeSingle();
 
         if (profileError) {
             console.error("Profile loading error:", profileError);
@@ -572,6 +619,7 @@ async function loadSavedAddresses() {
         `;
 
         selectedAddressId = null;
+
         clearAddressForm();
     }
 }
@@ -586,6 +634,7 @@ if (savedAddressList) {
 
         if (event.target.value === "new") {
             selectedAddressId = null;
+
             clearAddressForm();
         }
     });
@@ -615,14 +664,18 @@ async function checkDeliveryZone() {
 
     currentZone = null;
 
+    updateCheckoutTotals();
+
     if (!pin) {
         showPinMessage("");
         return null;
     }
 
-    if (!/^\d{6}$/.test(pin)) {
+    const calculatedCharge = getDeliveryChargeForPincode(pin);
+
+    if (calculatedCharge === null) {
         showPinMessage(
-            "Please enter a valid 6-digit PIN code.",
+            "Please select one of our available delivery locations.",
             "error"
         );
 
@@ -637,42 +690,52 @@ async function checkDeliveryZone() {
             .eq("is_active", true)
             .maybeSingle();
 
-        if (requestId !== deliveryCheckRequest) return null;
+        if (requestId !== deliveryCheckRequest) {
+            return null;
+        }
 
         if (error) throw error;
 
         if (!data) {
             showPinMessage(
-                "This PIN code is not currently in our delivery list. Contact us to enquire.",
+                "This location is not currently active for delivery. Please contact us to enquire.",
                 "error"
             );
 
             return null;
         }
 
-        const calculatedCharge =
-            getDeliveryChargeForPincode(pin);
+        const databaseCharge = Number(data.delivery_charge);
 
-        currentZone = {
-            ...data,
-            estimated_delivery_charge: calculatedCharge
-        };
-
-        if (calculatedCharge === null) {
+        if (
+            !Number.isFinite(databaseCharge) ||
+            databaseCharge !== calculatedCharge
+        ) {
             showPinMessage(
-                `We serve ${data.area_name}, but its delivery distance and charge are not confirmed yet.`,
+                "Delivery charges could not be verified. Please try again.",
                 "error"
             );
 
-            return currentZone;
+            currentZone = null;
+
+            updateCheckoutTotals();
+
+            return null;
         }
 
+        currentZone = {
+            ...data,
+            estimated_delivery_charge: databaseCharge
+        };
+
+        localStorage.setItem(DELIVERY_PIN_KEY, pin);
+
         showPinMessage(
-            calculatedCharge === 0
-                ? `Delivery is free for ${data.area_name}.`
-                : `Delivery is listed for ${data.area_name}. Estimated delivery charge: ₹${calculatedCharge}.`,
+            `Delivery available in ${data.area_name}. Delivery charge: ₹${calculatedCharge}.`,
             "success"
         );
+
+        updateCheckoutTotals();
 
         return currentZone;
 
@@ -680,29 +743,37 @@ async function checkDeliveryZone() {
         console.error("Delivery zone check failed:", error);
 
         if (requestId === deliveryCheckRequest) {
+            currentZone = null;
+
             showPinMessage(
                 "Unable to check delivery availability. Please try again.",
                 "error"
             );
+
+            updateCheckoutTotals();
         }
 
         return null;
     }
 }
 
+// =====================================
+// PIN CODE CHANGE
+// =====================================
+
 if (pincodeInput) {
-    pincodeInput.addEventListener("input", () => {
+    pincodeInput.addEventListener("change", () => {
         currentZone = null;
 
-        if (!pincodeInput.readOnly) {
-            checkDeliveryZone();
-        }
-    });
+        const pin = pincodeInput.value;
 
-    pincodeInput.addEventListener("blur", () => {
-        if (!pincodeInput.readOnly) {
-            checkDeliveryZone();
+        if (pin) {
+            localStorage.setItem(DELIVERY_PIN_KEY, pin);
+        } else {
+            localStorage.removeItem(DELIVERY_PIN_KEY);
         }
+
+        checkDeliveryZone();
     });
 }
 
@@ -718,15 +789,114 @@ if (checkoutForm) {
             'button[type="submit"]'
         );
 
-        if (submitButton) submitButton.disabled = true;
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
 
         try {
             const cart = window.DKCart.getCart();
+
+            // =====================================
+            // CART VALIDATION
+            // =====================================
 
             if (!cart.length) {
                 alert("Your cart is empty.");
                 return;
             }
+
+            // =====================================
+            // PAYMENT VALIDATION
+            // =====================================
+
+            const selectedPayment = checkoutForm.querySelector(
+                'input[name="payment"]:checked'
+            )?.value;
+
+            if (!["upi", "qr", "cod"].includes(selectedPayment)) {
+                alert("Please select a payment preference.");
+                return;
+            }
+
+            // =====================================
+            // TIFFIN DATE VALIDATION
+            // =====================================
+
+            const tiffinItems = cart.filter(
+                item => item.type === "tiffin"
+            );
+
+            const tiffinDateInputs = Array.from(
+                document.querySelectorAll(".tiffin-start-input")
+            );
+
+            if (tiffinItems.length !== tiffinDateInputs.length) {
+                alert(
+                    "Please refresh checkout and select your subscription dates again."
+                );
+
+                return;
+            }
+
+            const tiffinStartDates = {};
+
+            for (const input of tiffinDateInputs) {
+                const cartIndex = Number(input.dataset.cartIndex);
+                const startDate = input.value;
+
+                if (
+                    !Number.isInteger(cartIndex) ||
+                    !cart[cartIndex] ||
+                    cart[cartIndex].type !== "tiffin" ||
+                    !startDate ||
+                    !/^\d{4}-\d{2}-\d{2}$/.test(startDate) ||
+                    Object.prototype.hasOwnProperty.call(
+                        tiffinStartDates,
+                        cartIndex
+                    )
+                ) {
+                    alert(
+                        "Please select a valid start date for every tiffin subscription."
+                    );
+
+                    return;
+                }
+
+                tiffinStartDates[cartIndex] = startDate;
+            }
+
+            if (
+                Object.keys(tiffinStartDates).length !== tiffinItems.length
+            ) {
+                alert(
+                    "Please select a start date for every tiffin subscription."
+                );
+
+                return;
+            }
+
+            const currentDateForValidation = new Date();
+
+            const todayForValidation = new Date(
+                currentDateForValidation.getTime() -
+                currentDateForValidation.getTimezoneOffset() * 60000
+            ).toISOString().split("T")[0];
+
+            const invalidTiffinDate = Object.values(
+                tiffinStartDates
+            ).some(date => date < todayForValidation);
+
+            if (invalidTiffinDate) {
+                alert(
+                    "Tiffin subscription start date cannot be in the past."
+                );
+
+                return;
+            }
+
+            // =====================================
+            // MENU ITEM VALIDATION
+            // =====================================
 
             const uuidPattern =
                 /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -737,8 +907,10 @@ if (checkoutForm) {
                 }
 
                 return (
-                    item.type !== "menu" ||
-                    !uuidPattern.test(item.menu_item_id || item.id || "") ||
+                    !["menu", "food"].includes(item.type) ||
+                    !uuidPattern.test(
+                        item.menu_item_id || item.id || ""
+                    ) ||
                     !Number.isInteger(Number(item.quantity)) ||
                     Number(item.quantity) < 1 ||
                     Number(item.quantity) > 20
@@ -753,6 +925,10 @@ if (checkoutForm) {
                 return;
             }
 
+            // =====================================
+            // AUTHENTICATION
+            // =====================================
+
             const {
                 data: { user },
                 error: authError
@@ -765,6 +941,12 @@ if (checkoutForm) {
 
                 return;
             }
+
+            currentUser = user;
+
+            // =====================================
+            // DELIVERY ADDRESS DETAILS
+            // =====================================
 
             let addressId = selectedAddressId;
 
@@ -809,20 +991,29 @@ if (checkoutForm) {
                 !houseDetails ||
                 !area ||
                 !city ||
-                !/^\d{6}$/.test(pincode || "")
+                getDeliveryChargeForPincode(pincode) === null
             ) {
-                alert("Please complete your delivery address.");
+                alert(
+                    "Please complete your delivery address and select an available delivery location."
+                );
+
                 return;
             }
 
+            // =====================================
+            // VERIFY SAVED ADDRESS
+            // =====================================
+
             if (addressId) {
-                const { data: verifiedAddress, error: verifyError } =
-                    await window.supabaseClient
-                        .from("addresses")
-                        .select("id")
-                        .eq("id", addressId)
-                        .eq("customer_id", user.id)
-                        .maybeSingle();
+                const {
+                    data: verifiedAddress,
+                    error: verifyError
+                } = await window.supabaseClient
+                    .from("addresses")
+                    .select("id")
+                    .eq("id", addressId)
+                    .eq("customer_id", user.id)
+                    .maybeSingle();
 
                 if (verifyError || !verifiedAddress) {
                     alert(
@@ -833,34 +1024,160 @@ if (checkoutForm) {
                 }
             }
 
+            // =====================================
+            // VERIFY DELIVERY ZONE
+            // =====================================
+
             const zone = await checkDeliveryZone();
 
             if (!zone) {
                 alert(
-                    "This PIN code could not be verified for delivery."
+                    "This location could not be verified for delivery."
                 );
 
                 return;
             }
 
-            if (zone.estimated_delivery_charge === null) {
-                alert(
-                    "Delivery distance and charges for this PIN code are not confirmed yet. Orders are temporarily unavailable."
-                );
+            // =====================================
+            // SAVE NEW ADDRESS
+            // =====================================
 
+            if (!addressId) {
+                const {
+                    data: newAddress,
+                    error: addressError
+                } = await window.supabaseClient
+                    .from("addresses")
+                    .insert({
+                        customer_id: user.id,
+                        label: "Checkout address",
+                        house_details: houseDetails,
+                        area: area,
+                        city: city,
+                        pincode: pincode,
+                        landmark: landmark || null,
+                        delivery_instructions: instructions || null,
+                        is_default: false
+                    })
+                    .select("id")
+                    .single();
+
+                if (addressError || !newAddress) {
+                    console.error(
+                        "Address saving failed:",
+                        addressError
+                    );
+
+                    alert(
+                        "Unable to save your delivery address. Please try again."
+                    );
+
+                    return;
+                }
+
+                addressId = newAddress.id;
+                selectedAddressId = newAddress.id;
+            }
+
+
+            // =====================================
+            // SECURE ORDER SUBMISSION
+            // =====================================
+
+            if (instructions && instructions.length > 500) {
+                alert("Delivery instructions must be 500 characters or less.");
                 return;
             }
 
-            // The current database RPC still uses its old
-            // delivery charge logic. Do not submit an order
-            // until the database is updated to verify this
-            // new pricing independently.
+            if (cart.length > 30) {
+                alert("Your cart contains too many items.");
+                return;
+            }
 
-            alert(
-                "Your delivery estimate is ready, but order placement is temporarily paused while we update the secure database delivery pricing. Your cart has been preserved."
+            const orderItems = cart.map((item, index) => {
+                if (item.type === "tiffin") {
+                    return {
+                        type: "tiffin",
+                        duration: item.duration,
+                        meals: item.meals,
+                        foodPreference: item.foodPreference,
+                        startDate: tiffinStartDates[index]
+                    };
+                }
+
+                return {
+                    type: item.type,
+                    menu_item_id: item.menu_item_id || item.id,
+                    quantity: Number(item.quantity)
+                };
+            });
+
+            const orderPayload = {
+                items: orderItems,
+                address_id: addressId,
+                payment_method: selectedPayment,
+                notes: instructions || null,
+                delivery_name: customerName,
+                delivery_phone: customerPhone
+            };
+
+            const {
+                data: orderResult,
+                error: orderFunctionError
+            } = await window.supabaseClient.functions.invoke(
+                "create-order",
+                {
+                    body: orderPayload
+                }
             );
 
-            return;
+            if (orderFunctionError) {
+                console.error("Order submission failed:", orderFunctionError);
+
+                let errorMessage =
+                    "Unable to place your order. Please try again.";
+
+                if (
+                    orderFunctionError.context &&
+                    typeof orderFunctionError.context.json === "function"
+                ) {
+                    try {
+                        const errorBody =
+                            await orderFunctionError.context.json();
+
+                        if (errorBody?.error) {
+                            errorMessage = errorBody.error;
+                        }
+                    } catch {
+                        // Keep default error message.
+                    }
+                }
+
+                alert(errorMessage);
+                return;
+            }
+
+            if (
+                !orderResult ||
+                orderResult.success !== true ||
+                !orderResult.order_id
+            ) {
+                console.error("Unexpected order response:", orderResult);
+
+                alert(
+                    "We couldn't confirm your order. Please contact Diamond Kitchen before trying again."
+                );
+
+                return;
+            }
+
+            // Clear cart only after confirmed order creation.
+            window.DKCart.saveCart([]);
+            renderCheckoutSummary();
+
+            alert(
+                `Your order has been placed successfully!\n\nOrder ID: ${orderResult.order_id}\nPayment status: Pending\n\nThank you for ordering from Diamond Kitchen!`
+            );
 
         } catch (error) {
             console.error("Checkout error:", error);
@@ -877,5 +1194,9 @@ if (checkoutForm) {
         }
     });
 }
+
+// =====================================
+// INITIALIZATION
+// =====================================
 
 console.log("Diamond Kitchen checkout initialized.");

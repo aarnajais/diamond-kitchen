@@ -65,6 +65,12 @@
                             Show
                         </button>
                     </div>
+
+                    <div class="forgot-password">
+                        <button type="button" id="forgot-password-btn">
+                            Forgot Password?
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" class="auth-submit">
@@ -102,8 +108,13 @@
                     <input
                         type="tel"
                         id="signup-phone"
-                        placeholder="Enter your mobile number"
+                        placeholder="Enter 10-digit mobile number"
                         autocomplete="tel"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        title="Enter a valid 10-digit Indian mobile number"
+                        required
                     >
                 </div>
 

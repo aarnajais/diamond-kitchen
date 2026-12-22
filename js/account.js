@@ -670,10 +670,8 @@ function renderCustomerOrders() {
                         </small>
                     </div>
 
-                    <span class="order-status">
-                        ${escapeAddressHTML(
-                            formatOrderStatus(order.order_status)
-                        )}
+                    <span class="order-status status-${escapeAddressHTML(String(order.order_status || "pending").toLowerCase())}">                        ${escapeAddressHTML(
+                            formatOrderStatus(order.order_status))}
                     </span>
                 </div>
 
@@ -917,11 +915,13 @@ function renderCustomerSubscriptions() {
                     )} Tiffin Plan
                 </h3>
 
-                <span class="subscription-status">
-                    ${escapeAddressHTML(
-                        formatOrderStatus(sub.subscription_status)
-                    )}
-                </span>
+<span class="subscription-status status-${escapeAddressHTML(
+    String(sub.subscription_status || "pending").toLowerCase()
+)}">
+    ${escapeAddressHTML(
+        formatOrderStatus(sub.subscription_status)
+    )}
+</span>
             </div>
 
             <p>
@@ -968,3 +968,153 @@ function renderCustomerSubscriptions() {
 loadCustomerSubscriptions();
 
 console.log("Diamond Kitchen subscriptions initialized.");
+
+
+
+/* =====================================
+   CUSTOMER PROFILE EDITING
+===================================== */
+
+const profileEditForm = document.getElementById(
+    "profile-edit-form"
+);
+
+const profileEditContainer = document.getElementById(
+    "profile-edit-container"
+);
+
+const profileEditMessage = document.getElementById(
+    "profile-edit-message"
+);
+
+document.getElementById("edit-profile-btn")
+    ?.addEventListener("click", () => {
+
+        document.getElementById("edit-profile-name").value =
+            document.getElementById("profile-name").textContent === "Not provided"
+                ? ""
+                : document.getElementById("profile-name").textContent;
+
+        document.getElementById("edit-profile-phone").value =
+            document.getElementById("profile-phone").textContent === "Not provided"
+                ? ""
+                : document.getElementById("profile-phone").textContent;
+
+        document.getElementById("edit-profile-email").value =
+            document.getElementById("profile-email").textContent;
+
+        profileEditContainer.hidden = false;
+        profileEditMessage.textContent = "";
+
+        profileEditContainer.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    });
+
+
+document.getElementById("cancel-profile-edit")
+    ?.addEventListener("click", () => {
+
+        profileEditContainer.hidden = true;
+        profileEditForm.reset();
+        profileEditMessage.textContent = "";
+
+    });
+
+
+profileEditForm?.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const saveButton = document.getElementById("save-profile-btn");
+
+    const fullName = document.getElementById(
+        "edit-profile-name"
+    ).value.trim();
+
+    const phone = document.getElementById(
+        "edit-profile-phone"
+    ).value.trim();
+
+    if (fullName.length < 2 || fullName.length > 100) {
+        profileEditMessage.textContent =
+            "Please enter a valid name.";
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        profileEditMessage.textContent =
+            "Please enter a valid 10-digit phone number.";
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    profileEditMessage.textContent = "";
+
+    try {
+
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await accountSupabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData.session?.user;
+
+        if (!user) {
+            throw new Error("Please log in again.");
+        }
+
+        const { error } = await accountSupabase
+            .from("profiles")
+            .update({
+                full_name: fullName,
+                phone: phone
+            })
+            .eq("id", user.id);
+
+        if (error) throw error;
+
+        // Keep authentication metadata synchronized.
+        const { error: metadataError } =
+            await accountSupabase.auth.updateUser({
+                data: {
+                    full_name: fullName,
+                    phone: phone
+                }
+            });
+
+        if (metadataError) throw metadataError;
+
+        document.getElementById("profile-name").textContent =
+            fullName;
+
+        document.getElementById("profile-phone").textContent =
+            phone;
+
+        profileEditMessage.textContent =
+            "Profile updated successfully!";
+
+        profileEditContainer.hidden = true;
+
+        console.log("Customer profile updated.");
+
+    } catch (error) {
+
+        console.error("Profile update error:", error);
+
+        profileEditMessage.textContent =
+            error.message || "Unable to update profile.";
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
+
+    }
+
+});

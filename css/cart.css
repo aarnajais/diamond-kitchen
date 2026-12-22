@@ -433,3 +433,65 @@
         font-size: 21px;
     }
 }
+
+
+/* =================================
+   CART DELIVERY LOCATION DROPDOWN
+================================= */
+
+.delivery-location {
+    margin: 18px 0;
+    width: 100%;
+}
+
+.delivery-location label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary, #26352e);
+}
+
+.delivery-location select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 40px 12px 14px;
+    border: 1px solid #d8dfd8;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #26352e;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23566b5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.delivery-location select:hover {
+    border-color: #9eae9f;
+}
+
+.delivery-location select:focus {
+    border-color: #718b75;
+    box-shadow: 0 0 0 3px rgba(113, 139, 117, 0.15);
+}
+
+.delivery-location select option {
+    padding: 10px;
+    background: #fff;
+    color: #26352e;
+}
+
+.delivery-location .price-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #718071;
+}
